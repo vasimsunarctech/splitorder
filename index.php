@@ -1,0 +1,1 @@
+/var/www/html/magento247/pub/index.php

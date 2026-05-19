@@ -1,0 +1,33 @@
+<?php /** @var $block \Magento\Checkout\Block\Onepage\Success */ ?>
+<div class="checkout-success-new">
+    <?php $orderIds = $block->getOrders();?>
+    <?php //print_r($orderIds);?>
+                <p><?= $escaper->escapeUrl(__('Your order number is:'))?>
+                    <?php $flag = false ?>
+                    <?php foreach ($orderIds as $orderId => $incrementId) { ?>
+                        <?php if ($flag):
+                            echo ', ';
+                        endif;
+                        $flag = true;
+                        ?>
+                       <a class="order-number" href="<?= $escaper->escapeUrl($block->getUrl('sales/order/view/', ['order_id' => $orderId]));?>"><strong><?=
+                                $escaper->escapeHtml($incrementId);
+                        ?></strong></a>
+                    <?Php }?></p>
+        <p><?= /* @escapeNotVerified */ __('We\'ll email you an order confirmation with details and tracking info.') ?></p>
+
+    <?= $block->getAdditionalInfoHtml() ?>
+
+    <div class="actions-toolbar">
+        <div class="primary">
+            <a class="action primary continue" href="<?= /* @escapeNotVerified */ $block->getUrl() ?>"><span><?= /* @escapeNotVerified */ __('Continue Shopping') ?></span></a>
+        </div>
+    </div>
+</div>
+<style>
+
+ .checkout-success{
+     display: none;
+ }
+ 
+</style>

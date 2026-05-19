@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Sunarc Technologies. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="sunarc_splitorderpro_splitattr" resource="default" engine="innodb"
+            comment="Splitattr Table">
+        <column xsi:type="int" name="splitattr_id" unsigned="true" nullable="false" identity="true" comment="Splitattr ID"/>
+
+        <column xsi:type="int" name="split_order_attr" nullable="false" comment="Splitattr Select Attribute For Split Order"/>
+        <column xsi:type="varchar" name="priority" length="255"  comment="Splitattr Priority"/>
+        <column xsi:type="text" name="attr_value"  nullable="false" comment="Splitattr Attribute Options"/>
+        
+        <column xsi:type="datetime" name="created_at" nullable="false" on_update="false" default="CURRENT_TIMESTAMP" comment="Splitattr Created At"/>
+        <column xsi:type="datetime" name="updated_at" nullable="false" on_update="true" default="CURRENT_TIMESTAMP" comment="Splitattr Updated At"/>
+        
+        
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="splitattr_id"/>
+        </constraint>
+
+        <index referenceId="SUNARC_SPLITORDERPRO_SPLITATTR_PRIORITY" indexType="fulltext">
+            <column name="priority"/>
+        </index>
+
+    </table>
+
+    <table name="authorization_role" resource="default" engine="innodb">
+        <column xsi:type="smallint" name="restrict_by_splitattribute" nullable="false" comment="Restrict By Splitattribute"/>
+    </table>
+
+    <table name="admin_user" resource="default" engine="innodb">
+        <column xsi:type="text" name="splitattribute_restrictions" comment="Splitattribure restrictions"/>
+    </table>
+
+    <table name="sales_order_item" resource="default" engine="innodb">
+        <column xsi:type="text" name="split_attribute_value" comment="splitorderpro attribute value"/>
+        <column xsi:type="text" name="split_attribute_code" comment="splitorderpro attribute code"/>
+    </table>
+
+    <table name="sales_order_grid" resource="default" engine="innodb">
+        <column xsi:type="text" name="split_attribute_value" comment="split Attribute Information"/>
+    </table>
+</schema>

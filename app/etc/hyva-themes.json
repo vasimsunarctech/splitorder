@@ -1,0 +1,19 @@
+{
+    "extensions": [
+        {
+            "src": "vendor/hyva-themes/magento2-theme-module/src"
+        },
+        {
+            "src": "vendor/magewirephp/magewire/src"
+        },
+        {
+            "src": "local-src/magento2-sunarc-homepage-popup/src"
+        },
+        {
+            "src": "vendor/mollie/magento2-hyva-compatibility/src/Mollie_HyvaCompatibility"
+        },
+        {
+            "src": "vendor/hyva-themes/magento2-hyva-checkout/src"
+        }
+    ]
+}
